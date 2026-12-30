@@ -1,67 +1,44 @@
-# 018　粵講粵啱 / Buying or Selling?
+# DD365 018　粵講粵啱 · Buying or Selling?
 
-輪流當義賣小店的店員和客人。聽香港粵語錄音，交付貨品與代幣，再比較六個聲調和詞義。
+2027 年 1 月 18 日 · 粵語聆聽 · 本機候選版
 
-Take turns at a school stall. Listen to Cantonese recordings, exchange goods and tokens and hear how six tones change meaning.
+只改一個聲調，誰應該收到菠蘿包？課堂可由一人跟讀錄音，另一人分配麵包和代幣，然後交換工作。操作教學只標示要試的地方，學生自行作答。
 
-## 使用方法
+| 活動 | 怎樣試 | 說明結果 |
+| --- | --- | --- |
+| [義賣攤位](http://localhost:3651/?tour=1#shop) | 先看喇叭指向誰，聽完才拖動物品，或按同學的名字。 | 「只改聲調」保留發言者。「換人說話」保留同一個字。比較最近兩筆交易，說出誰收款。按「隨機再試」測試聽辨能力。 |
+| [聽音選圖](http://localhost:3651/?tour=1#cards) | 聽完再選圖，按兩幅圖重聽。首次選錯的組別會在九題後調換位置再出現一次。 | 標記一組想再練習的字，各造一句。 |
+| [聲調比較](http://localhost:3651/?tour=1#lab) | 依次或倒序播放，聽完兩個字才顯示音高線。選開頭、中段或結尾，按讀數重聽所選片段，寫下觀察。 | 試「六聲對照」，先按字更換實線。按「交換兩線」保留該字，再選另一個。 |
 
-使用 Node.js 24 及 pnpm 10.33.0。獨立模式毋須登入，課堂操作在瀏覽器內完成。離開前請另存所需作品。請先以合成資料試用。
+「檔案」內的「儲存進度」下載一份可重開的 `.dd365`，保留三頁的進度和筆記，支援舊版作品。瀏覽器不會自動儲存。請在裝置上找到檔案，才按「已找到作品檔」。取消下載後請保留分頁，再次儲存。「匯出」只產生目前活動的 PNG 圖卡。「加入回應」會把選定的證據帶到「回答與交功課」，功課 PDF 另存。
+
+兩個角色使用同一位香港成人的 26 段示範錄音。請同學互相讀給對方聽，留意音域不同時仍能分辨的升降。音高估算只供比較，系統不會錄音或評分。資料來源及授權見 [語音及插畫權利](notices/week-three/DATA.md)。音訊及音高資料按 CC BY 4.0 授權，程式碼使用 MIT。
+
+## Classroom activity
+
+Who gets the pineapple bun when one tone changes? One partner echoes a word and the other hands out the bun and token. Swap jobs. The walkthrough points to controls and leaves the decisions to the pupils.
+
+1. **Stall.** Follow the speech bubble and listen to the whole clip. Drag an item or choose a name. Swap tone keeps the speaker. Swap speaker keeps the word. Explain who gets paid in the last two trades. Use Random round to practise without a fixed pattern.
+2. **Picture game.** Choose a picture after listening. Replay either word. First misses return once after nine pairs with the pictures reversed. Bookmark a pair to practise.
+3. **Tones.** Play both clips in either order before revealing the lines. Choose a section, tap each reading to hear that part of the original word and describe the difference. In Six tones, tap a character to replace the solid line. Swap lines to hold that word and choose another.
+
+Use Files → Save progress for one editable `.dd365` covering all three tabs. Older work files remain readable. There is no autosave. Only confirm after locating the download. If you cancel, leave the page open and request another copy. Export makes a PNG of the current activity. Add to response copies selected evidence to My response. Save its PDF separately.
+
+All 26 recordings use one adult Hong Kong speaker. The two pupils are roles. Compare voices by reading aloud to each other. The app never records or grades anyone's voice. The [recordings and pitch data](notices/week-three/DATA.md) carry CC BY 4.0. The code uses MIT.
+
+## Development · 開發
+
+使用 Node.js 24 和 pnpm 10.33.0。活動可離線運作，登記網址為 `cantonese-tones`。以下指令依次安裝套件、執行測試、啟動開發模式及建立本機預覽。獨立及入口建置的說明見 [SUBJECT.md](SUBJECT.md)。
+
+Use Node.js 24 and pnpm 10.33.0. The activity runs locally without an external API. Keep the registered slug `cantonese-tones`. Run the development server and local preview separately. See [SUBJECT.md](SUBJECT.md) for standalone and portal builds.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm test
-pnpm build
-pnpm start
+pnpm dev
+node scripts/preview.mjs /absolute/path/to/a/new/folder
 ```
 
-本機試用 <http://localhost:3651/>。開發時可使用 `pnpm dev`。修改 `lesson/` 後執行 `pnpm lesson` 並重新載入。`public/work` 是建置結果。
+編輯 `lesson/week-three/src/tones/` 的活動、`lib/subject.ts` 的雙語內容、`lib/i18n.ts` 的課程及 `lesson/walkthrough.json` 的導賞目標。課堂範本會在建置時產生 `public/work`。
 
-## 365 入口
-
-建置和執行時設定同一個 `PORTAL_URL`。入口路徑是 `/cantonese-tones`，健康檢查是 `/cantonese-tones/api/health`。每次請求由入口簽發身分憑證。請勿把憑證、密鑰或學生資料放入前端。
-
-```sh
-PORTAL_URL=https://example.invalid pnpm build
-PORTAL_URL=https://example.invalid pnpm start
-```
-
-本專案的 [GitHub 原始碼](https://github.com/evoke-AI-lab/365-app-018-cantonese-tones) 與 `365.json` 的 `repoUrl` 相同。私人儲存庫只供獲授權成員使用。正式上架前須另行核對公開存取、素材授權、試教結果及入口設定。登記後保留原有 slug。詳見 [原始範本說明](TEMPLATE.md)。
-
-## Development
-
-Use Node.js 24 and pnpm 10.33.0. The first command block builds a standalone app with no login. Open the localhost link above. The second builds a portal app. Replace the example host at both build and run time. The portal signs each request. Identity credentials never belong in the browser. Health checks are on the app path followed by `/api/health`.
-
-The language of the portal navigation follows the signed-in user or browser. The classroom activities use written Traditional Chinese and retain their original language examples. Use synthetic data for testing. Save work explicitly before closing the tab.
-
-The learning activities are source modules, mounted directly on this Next.js page. Edit the entries below, run `pnpm lesson` and reload during development. Do not edit `public/work`. Keep the registered slug fixed. Check public access to `repoUrl` before portal registration. Clear media separately before redistribution.
-
-- `main` → `lesson/room/main-boot.mjs` → `lesson/week-three/src/tones/main.js`
-
-## Source
-
-[https://github.com/evoke-AI-lab/365-app-template](https://github.com/evoke-AI-lab/365-app-template/tree/1ac2d7291f291a170032b360b342a7d3626c49c7) · 1ac2d7291f291a170032b360b342a7d3626c49c7
-
-MIT 適用於程式碼。第三方程式、標誌、示例錄音、圖像和教材各有授權範圍。 / Code is MIT. Separate rights apply to third-party code, logos, sample recordings, artwork and classroom materials.
-
-## 在課堂試用
-
-<img src="lesson/resources/app-icon.svg" width="48" height="48" alt="">  [課堂畫面 / Activity preview](catalogue/preview.webp)
-
-1. 由義賣攤位進入聲調比較。開啟「教學」，選擇時間及提問，投影一條問題。結束投影後檢查剛才的操作是否保留。
-2. 「派題」只分享預設的活動和步驟。在同一裝置試用時可以列印任務紙。連結沿用入口的登入要求。
-3. 學生在「檔案」另存 `.dd365card`。這是三欄短答，作品本身須使用原有儲存或匯出方式。經學校原有渠道收回檔案後，在「看回應」開啟同一活動的學習卡，最多 50 張。
-
-教師桌和活動共用分頁，沒有獨立權限。只分享題目視窗。使用同頁投影時，先停止分享螢幕再返回回應。完成後清除回應、關閉分頁，並按校方指引處理已下載的檔案。
-
-「說話聲調的高低」是本作圖示。`lesson/mark.svg` 用於分頁，`catalogue/icon.png` 供目錄裁切。合併並公開後才可測試 `365.json` 的圖片網址。已登記作品須在入口另行核對圖示設定。修改提問請編輯 `lib/i18n.ts`，學科按鈕對應見 `lesson/room/routes.mjs`。
-
-## Classroom check
-
-1. Listen to 買 and 賣. Move the bread and tokens, then swap customer and seller roles. Open Teach, pick a duration and project a prompt. Return to the activity and check that the last change is still there.
-2. Assign shares the preset and the step only. Print a task sheet for a local trial. Portal links keep the existing sign-in requirements.
-3. In Files, save a `.dd365card` separately from any native project or export. Collect the three short answers through the school's existing channel. Review opens up to 50 cards for the same activity and view.
-
-The desk shares this tab with the learner and has no role gate. Share only the question window. Stop screen sharing before returning to responses. Clear responses, close the tab and handle downloaded files according to the school's policy.
-
-The compact tab icon is `lesson/mark.svg`. The directory crops `catalogue/icon.png`. Check the image URLs in `365.json` after the reviewed branch is merged and public. For existing listings, verify the portal's own image fields too. Edit prompts in `lib/i18n.ts` and subject bindings in `lesson/room/routes.mjs`. The language control applies to the shared tools and supported lesson screens.
+Edit the activity under `lesson/week-three/src/tones/`, bilingual text in `lib/subject.ts`, lesson plans in `lib/i18n.ts` and tour targets in `lesson/walkthrough.json`. The template generates `public/work` during preparation.

@@ -1,0 +1,17 @@
+{
+  "shop": [
+    "hear",
+    "#stall",
+    "#decision"
+  ],
+  "cards": [
+    "#listenPrompt",
+    "#choices",
+    "#explainChoice"
+  ],
+  "lab": [
+    "#pairSounds",
+    "#pitchBoard",
+    "#inspect"
+  ]
+}
