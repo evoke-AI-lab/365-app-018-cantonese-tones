@@ -34,5 +34,42 @@
   "languages": [
     "zh",
     "en"
-  ]
+  ],
+  "guide": {
+    "search": {
+      "zh-HK": [
+        "粵語",
+        "廣東話",
+        "六個聲調",
+        "辨音",
+        "聆聽",
+        "口語",
+        "義賣"
+      ],
+      "en": [
+        "Cantonese",
+        "six tones",
+        "tone recognition",
+        "listening",
+        "speaking",
+        "role play"
+      ]
+    },
+    "classroom": {
+      "zh-HK": "兩人輪流扮演義賣攤位的店員和客人。先只聽錄音，分別指出誰交貨、誰付代幣。做出動作後才核對理解。\n\n選兩個聲母和韻母相同、聲調不同的詞，交替重播。請學生用手勢畫出音高走向，再放回句子朗讀，讓同伴按意思回應。",
+      "en": "Take turns as stallholder and customer. Listen before looking at the words. Decide who hands over the goods and who pays, then act out the exchange and check it.\n\nReplay two syllables with the same sounds and different tones. Trace the pitch with a hand, put each word into a sentence and ask a partner to respond to its meaning."
+    },
+    "faq": [
+      {
+        "question": {
+          "zh-HK": "學生能跟讀，怎樣知道他聽得出詞義？",
+          "en": "How can I tell whether a pupil recognises the meaning by ear?"
+        },
+        "answer": {
+          "zh-HK": "打亂錄音次序，暫時收起文字。讓學生選擇物品或作出動作，再請他說出哪一處聲調幫助他判斷。",
+          "en": "Shuffle the recordings and hide the words. Ask the learner to choose an object or perform an action, then identify the tone cue that informed the choice."
+        }
+      }
+    ]
+  }
 }

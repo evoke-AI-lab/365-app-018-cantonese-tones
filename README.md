@@ -42,3 +42,9 @@ node scripts/preview.mjs /absolute/path/to/a/new/folder
 編輯 `lesson/week-three/src/tones/` 的活動、`lib/subject.ts` 的雙語內容、`lib/i18n.ts` 的課程及 `lesson/walkthrough.json` 的導賞目標。課堂範本會在建置時產生 `public/work`。
 
 Edit the activity under `lesson/week-three/src/tones/`, bilingual text in `lib/subject.ts`, lesson plans in `lib/i18n.ts` and tour targets in `lesson/walkthrough.json`. The template generates `public/work` during preparation.
+
+## 保留作品 · Keep work
+
+在「檔案」可選擇保留作品，預設關閉。保留攤位遊戲和聲調練習進度。課堂回應請另存。裝置副本只適用於同一瀏覽器。若管理員已為本程式開啟 365 帳戶儲存，使用者可另行確認保留帳戶副本，供同一帳戶跨裝置取回。請勿輸入私人資料。在共用電腦只用作品檔，並保留最新的下載檔案作備份。刪除副本後，已開啟的作品仍在本頁。
+
+In Files, keeping work is off by default. Keeps the stall game and tone practice. Save classroom responses separately. A device copy stays in this browser. Where a portal administrator has enabled storage for this app, the user can confirm an account copy for use on another device. Use project files on shared computers. Keep personal details out of the work and download a backup. Removing a copy leaves the current page open.
